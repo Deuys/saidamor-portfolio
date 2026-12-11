@@ -8,27 +8,27 @@
     <meta name="author" content="Said Amor" />
     <meta
       name="description"
-      content="Portfolio de Said Amor, développeur web full stack. Angular, Symfony, Node.js, PHP, MySQL, Docker et développement d'applications web modernes."
+      content="Découvrez le portfolio de Said Amor, développeur web et mobile Full Stack. Projets, compétences techniques et réalisations en développement d’applications."
     />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Said Amor | Développeur Web Full Stack"
+      content="Said Amor — Développeur Web &amp; Mobile Full Stack"
     />
     <meta
       property="og:description"
-      content="Portfolio de Said Amor, développeur web full stack."
+      content="Découvrez le portfolio de Said Amor, développeur web et mobile Full Stack. Projets, compétences techniques et réalisations en développement d’applications."
     />
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Said Amor | Développeur Web Full Stack"
+      content="Said Amor — Développeur Web &amp; Mobile Full Stack"
     />
     <meta
       name="twitter:description"
-      content="Portfolio de Said Amor, développeur web full stack."
+      content="Découvrez le portfolio de Said Amor, développeur web et mobile Full Stack. Projets, compétences techniques et réalisations en développement d’applications."
     />
     <meta
       property="og:image"
@@ -45,11 +45,10 @@
     />
     <meta name="twitter:image:alt" content="Portfolio de Said Amor" />
     <link rel="canonical" href="https://www.saidamor.dev/" />
-    <title>
-      Said Amor | Développeur Web Full Stack | Angular Symfony Node.js
-    </title>
+    <title>Said Amor — Développeur Web &amp; Mobile Full Stack</title>
 
     <link rel="preload" href="./style.css" as="style" />
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="./style.css" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -62,30 +61,17 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Said Amor",
-        "url": "https://www.saidamor.dev",
-        "jobTitle": "Développeur Web Full Stack",
+        "url": "https://www.saidamor.dev/",
+        "jobTitle": "Développeur Web & Mobile Full Stack",
         "sameAs": [
           "https://github.com/Deuys",
           "https://www.linkedin.com/in/saidamor"
         ]
       }
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-XB4CLRMMMN"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-XB4CLRMMMN");
-    </script>
   </head>
   <body>
+    <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar" aria-label="Navigation principale">
       <div class="nav-inner">
@@ -100,6 +86,7 @@
         <button
           class="nav-hamburger"
           id="navHamburger"
+          hidden
           aria-label="Ouvrir le menu"
           aria-expanded="false"
           aria-controls="navLinks"
@@ -119,6 +106,7 @@
           <button
             class="theme-toggle"
             id="themeToggle"
+            hidden
             aria-label="Basculer le thème"
           >
             <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
@@ -128,7 +116,7 @@
       </div>
     </nav>
 
-    <main>
+    <main id="contenu-principal" tabindex="-1">
       <!-- HERO -->
       <section class="hero" id="hero" aria-labelledby="hero-heading">
         <div class="container hero-inner">
@@ -137,25 +125,63 @@
             <h1 class="hero-title" id="hero-heading">
               <span class="hero-name">Said Amor</span>
               <span class="hero-role"
-                >Développeur Web<br /><em>Full Stack</em></span
+                >Développeur Web<br /><em>&amp; Mobile Full Stack</em></span
               >
             </h1>
             <p class="hero-sub">
-              Développeur web et web mobile en formation.<br />
-              Passionné par le développement moderne,<br />
-              l'open source et les technologies web.
+              Développeur web et web mobile, passionné par la conception
+              d'applications modernes, les technologies open source et la
+              sécurité applicative.<br /><br />
+              Disponible pour de nouvelles opportunités professionnelles.
             </p>
             <div class="hero-cta">
               <a href="#projects" class="btn btn-primary">
-                Voir mes projets <span class="btn-arrow">&#8594;</span>
+                Voir mes projets
+                <span class="btn-arrow">
+                  <svg
+                    class="lucide lucide-arrow-right"
+                    width="0.954em"
+                    height="1.601em"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
               </a>
               <a
-                href="./assets/cv/cv-said-amor.pdf"
+                href="./assets/cv/Said_Amor_CV_Developpeur_Full_Stack.pdf"
                 class="btn btn-outline btn-cv"
                 id="downloadCV"
                 download
               >
-                Télécharger mon CV <span class="btn-icon">&#8595;</span>
+                Télécharger mon CV
+                <span class="btn-icon">
+                  <svg
+                    class="lucide lucide-download"
+                    width="0.8574em"
+                    height="1.601em"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 15V3" />
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="m7 10 5 5 5-5" />
+                  </svg>
+                </span>
               </a>
             </div>
             <div class="hero-socials">
@@ -217,15 +243,29 @@
             </div>
           </div>
 
-          <div class="hero-visual reveal reveal-delay-1" aria-hidden="true">
+          <div class="hero-visual reveal reveal-delay-1">
             <div class="terminal">
               <div class="terminal-bar">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
+                <span class="terminal-dot dot-red" aria-hidden="true"></span>
+                <span class="terminal-dot dot-yellow" aria-hidden="true"></span>
+                <span class="terminal-dot dot-green" aria-hidden="true"></span>
                 <span class="terminal-title">saidamor.dev</span>
+                <button type="button" class="terminal-control" id="terminalToggle"
+                  aria-label="Mettre l’animation du terminal en pause" aria-pressed="false" hidden>
+                  <svg class="terminal-pause" width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                  <svg class="terminal-play" width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M5 5a2 2 0 0 1 3.008-1.727l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+                  </svg>
+                </button>
               </div>
-              <div class="terminal-body" id="terminalBody"></div>
+              <div class="terminal-body" id="terminalBody" aria-hidden="true"></div>
             </div>
           </div>
         </div>
@@ -240,68 +280,452 @@
               Projets & Réalisations
             </h2>
             <p class="section-sub">
-              Portfolio personnel, projet SaaS en développement et futurs
-              projets à venir.
+              Une sélection de projets personnels, professionnels et de
+              certification, illustrant mes compétences en développement web et
+              mobile.
             </p>
           </div>
 
-          <div class="projects-grid">
+          <div class="coverflow" data-coverflow>
+            <p class="project-gallery-status project-gallery-announcer" data-coverflow-status role="status" aria-atomic="true"></p>
+            <div class="coverflow-frame">
+              <button type="button" class="project-control coverflow-step coverflow-step-prev" data-coverflow-controls data-coverflow-step="-1" hidden aria-label="Projet précédent">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="project-control coverflow-step coverflow-step-next" data-coverflow-controls data-coverflow-step="1" hidden aria-label="Projet suivant">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <div class="projects-grid coverflow-stage" data-coverflow-stage>
+              <div class="coverflow-slot" data-coverflow-project="factura">
             <article
               class="project-card reveal"
-              aria-label="Projet Portfolio Personnel"
+              aria-labelledby="project-factura-title"
             >
               <div class="project-card-inner">
+                <div class="project-gallery">
+                  <button
+                    type="button"
+                    class="project-media project-media-open"
+                    data-project-open="factura"
+                    aria-label="Agrandir la capture FACTURA"
+                    aria-haspopup="dialog"
+                    aria-controls="project-viewer"
+                    disabled
+                  >
+                    <img
+                      src="./assets/img/factura/01-connexion.webp"
+                      width="1364"
+                      height="1025"
+                      alt="Écran de connexion à FACTURA"
+                      loading="lazy"
+                      decoding="async"
+                      data-project-preview
+                    />
+                    <span class="project-enlarge"
+                      ><svg
+                        aria-hidden="true"
+                        focusable="false"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-maximize-2"
+                      >
+                        <path d="M15 3h6v6" />
+                        <path d="m21 3-7 7" />
+                        <path d="m3 21 7-7" />
+                        <path d="M9 21H3v-6" /></svg
+                    ></span>
+                  </button>
+                </div>
                 <div class="project-header">
                   <div class="project-meta">
-                    <span class="project-status status-active">En cours</span>
-                    <span class="project-year">v1.0 &middot; 2026</span>
+                    <div class="project-status-row">
+                      <span class="project-status status-dev"
+                        >En développement</span
+                      >
+                      <span class="project-year">2026</span>
+                    </div>
+                    <h3 class="project-title" id="project-factura-title">
+                      FACTURA
+                    </h3>
+                    <p class="project-type">Projet d'examen DWWM</p>
                   </div>
-                  <div class="project-icon" aria-hidden="true">
+                </div>
+                <div class="project-desc">
+                  <p>
+                    Application web full stack de gestion des devis, factures,
+                    clients et paiements, conçue et développée dans le cadre du
+                    Titre Professionnel Développeur Web et Web Mobile.
+                  </p>
+                  <p>
+                    Architecture API REST, authentification JWT, génération de
+                    documents PDF et interface responsive.
+                  </p>
+                </div>
+                <div class="project-tags">
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/angular.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Angular
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/typescript.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    TypeScript
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/symfony.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Symfony
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/php.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    PHP
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/mysql.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    MySQL
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/docker.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Docker
+                  </span>
+                </div>
+                <div class="project-footer">
+                  <span class="project-link muted project-link-private"
+                    ><svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+                      />
+                    </svg>
+                    Dépôt GitHub privé
                     <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      width="16"
+                      height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.5"
-                      width="28"
-                      height="28"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-lock-keyhole"
                     >
-                      <rect x="3" y="3" width="18" height="18" rx="2" />
-                      <path d="M9 9h6M9 12h6M9 15h4" />
-                    </svg>
+                      <circle cx="12" cy="16" r="1" />
+                      <rect x="3" y="10" width="18" height="12" rx="2" />
+                      <path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg
+                  ></span>
+                </div>
+              </div>
+            </article>
+                <button type="button" class="coverflow-preview" hidden aria-label="Afficher FACTURA"></button>
+              </div>
+
+              <div class="coverflow-slot" data-coverflow-project="gullu">
+            <article
+              class="project-card reveal reveal-delay-1"
+              aria-labelledby="project-gullu-title"
+            >
+              <div class="project-card-inner">
+                <div class="project-media">
+                  <img
+                    src="./assets/img/gullu/nda-dark.webp"
+                    width="1672"
+                    height="941"
+                    alt="Visuel de confidentialité du projet Gullu"
+                    loading="lazy"
+                    decoding="async"
+                    data-project-dark="./assets/img/gullu/nda-dark.webp"
+                    data-project-light="./assets/img/gullu/nda-light.webp"
+                  />
+                </div>
+                <div class="project-header">
+                  <div class="project-meta">
+                    <div class="project-status-row">
+                      <span class="project-status status-nda">Sous NDA</span>
+                      <span class="project-year">2026</span>
+                    </div>
+                    <h3 class="project-title" id="project-gullu-title">
+                      Gullu
+                    </h3>
+                    <p class="project-type">Projet professionnel</p>
                   </div>
                 </div>
-                <h3 class="project-title">Portfolio Personnel</h3>
-                <p class="project-desc">
-                  Portfolio développé en HTML5, CSS3 et JavaScript vanilla. 100
-                  % custom, responsive, avec thème clair/sombre et intégration
-                  des bonnes pratiques SEO.
-                </p>
+                <div class="project-desc">
+                  <p>
+                    Participation au développement d’une application de réseau
+                    social dédiée aux voyageurs, favorisant les rencontres et le
+                    maintien des liens entre utilisateurs.
+                  </p>
+                  <p>
+                    Projet soumis à un accord de confidentialité. Le code
+                    source, les interfaces internes et les détails
+                    d’implémentation ne sont pas publiés.
+                  </p>
+                </div>
+                <div class="project-tags">
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/flutter.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Flutter
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/dart.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Dart
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/python.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Python
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/django.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Django
+                  </span>
+                </div>
+                <div class="project-footer">
+                  <a
+                    href="https://www.gullu.io/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                    >Voir le site officiel
+                    <span class="link-arrow"
+                      ><svg
+                        aria-hidden="true"
+                        focusable="false"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-external-link"
+                      >
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        /></svg></span
+                  ></a>
+                </div>
+              </div>
+            </article>
+                <button type="button" class="coverflow-preview" hidden aria-label="Afficher Gullu"></button>
+              </div>
 
+              <div class="coverflow-slot" data-coverflow-project="portfolio">
+            <article
+              class="project-card reveal reveal-delay-2"
+              aria-labelledby="project-portfolio-title"
+            >
+              <div class="project-card-inner">
+                <button
+                  type="button"
+                  class="project-media project-media-open"
+                  data-project-open="portfolio"
+                  aria-label="Agrandir la capture du portfolio"
+                  aria-haspopup="dialog"
+                  aria-controls="project-viewer"
+                    disabled
+                >
+                  <img
+                    src="./assets/img/portfolio/portfolio-light.webp"
+                    width="1244"
+                    height="1016"
+                    alt="Capture du portfolio en thème clair"
+                    loading="lazy"
+                    decoding="async"
+                    data-project-dark="./assets/img/portfolio/portfolio-light.webp"
+                    data-project-light="./assets/img/portfolio/portfolio-dark.webp"
+                    data-project-dark-alt="Capture du portfolio en thème clair"
+                    data-project-light-alt="Capture du portfolio en thème sombre"
+                  />
+                  <span class="project-enlarge"
+                    ><svg
+                      aria-hidden="true"
+                      focusable="false"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-maximize-2"
+                    >
+                      <path d="M15 3h6v6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                      <path d="M9 21H3v-6" /></svg
+                  ></span>
+                </button>
+                <div class="project-header">
+                  <div class="project-meta">
+                    <div class="project-status-row">
+                      <span class="project-status status-active">En ligne</span>
+                      <span class="project-year">2026</span>
+                    </div>
+                    <h3 class="project-title" id="project-portfolio-title">
+                      Portfolio personnel
+                    </h3>
+                    <p class="project-type">Projet personnel</p>
+                  </div>
+                </div>
+                <p class="project-desc">
+                  Portfolio professionnel conçu et développé sans framework, en
+                  HTML5, CSS3 et JavaScript vanilla. Interface responsive,
+                  gestion dynamique des thèmes clair et sombre, animations
+                  personnalisées et optimisation du référencement naturel.
+                </p>
                 <div class="project-tags">
                   <span class="tag">
                     <img
                       src="./assets/icons/html.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
                       alt=""
                       aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
-                    />HTML5</span
-                  >
+                    />
+                    HTML5
+                  </span>
                   <span class="tag">
                     <img
                       src="./assets/icons/css3.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
                       alt=""
                       aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
-                    />CSS3</span
-                  >
+                    />
+                    CSS3
+                  </span>
                   <span class="tag">
                     <img
                       src="./assets/icons/javascript.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
                       alt=""
                       aria-hidden="true"
+                    />
+                    JavaScript
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/git.svg"
                       class="skill-icon theme-icon-switch"
-                    />JavaScript</span
-                  >
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Git
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/github.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    GitHub
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/vercel.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Vercel
+                  </span>
                 </div>
                 <div class="project-footer">
                   <a
@@ -311,157 +735,263 @@
                     class="project-link"
                     aria-label="Voir le code source sur GitHub"
                   >
-                    GitHub <span class="link-arrow">&#8594;</span>
+                    GitHub
+                    <span class="link-arrow">
+                      <svg
+                        class="lucide lucide-external-link"
+                        width="0.955em"
+                        height="1.6em"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path
+                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                        />
+                      </svg>
+                    </span>
                   </a>
                 </div>
               </div>
-              <div class="project-glow" aria-hidden="true"></div>
             </article>
+                <button type="button" class="coverflow-preview" hidden aria-label="Afficher Portfolio"></button>
+              </div>
 
+              <div class="coverflow-slot" data-coverflow-project="upcoming">
             <article
-              class="project-card reveal reveal-delay-1"
-              aria-label="Projet Factura"
+              class="project-card reveal reveal-delay-3 card-muted"
+              aria-labelledby="project-upcoming-title"
             >
               <div class="project-card-inner">
+                <div
+                  class="project-media project-media-placeholder"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="./assets/icons/puzzle.svg"
+                    class="theme-icon-switch"
+                    width="44"
+                    height="44"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <div class="project-header">
                   <div class="project-meta">
-                    <span class="project-status status-dev"
-                      >En développement</span
-                    >
-                    <span class="project-year">2026</span>
-                  </div>
-                  <div class="project-icon" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      width="28"
-                      height="28"
-                    >
-                      <path
-                        d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                      />
-                      <polyline points="14 2 14 8 20 8" />
-                      <line x1="16" y1="13" x2="8" y2="13" />
-                      <line x1="16" y1="17" x2="8" y2="17" />
-                      <line x1="10" y1="9" x2="8" y2="9" />
-                    </svg>
+                    <div class="project-status-row">
+                      <span class="project-status status-soon"
+                        >En préparation</span
+                      >
+                    </div>
+                    <h3 class="project-title" id="project-upcoming-title">
+                      Projets à venir
+                    </h3>
                   </div>
                 </div>
-                <h3 class="project-title">Factura</h3>
                 <p class="project-desc">
-                  SaaS de gestion de factures full stack. Angular + Symfony +
-                  MySQL + JWT. Architecture API REST sécurisée avec JWT, gestion
-                  des rôles et système d'archivage des données.
+                  De nouvelles réalisations sont en préparation afin
+                  d’approfondir mes compétences en développement full stack,
+                  automatisation, technologies open source et sécurité
+                  applicative.
                 </p>
                 <div class="project-tags">
                   <span class="tag">
                     <img
-                      src="./assets/icons/angular.svg"
+                      src="./assets/icons/layers.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
                       alt=""
                       aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
                     />
-                    Angular
+                    Full Stack
                   </span>
-
                   <span class="tag">
                     <img
-                      src="./assets/icons/symfony.svg"
+                      src="./assets/icons/diagram-flow-vertical.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
                       alt=""
                       aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
                     />
-                    Symfony
+                    Automatisation
                   </span>
-
                   <span class="tag">
                     <img
-                      src="./assets/icons/mysql.svg"
+                      src="./assets/icons/brain-circuit.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
                       alt=""
                       aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
                     />
-                    MySQL
+                    IA &amp; LLM
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/shield-check.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Cybersécurité
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/code-xml.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Open Source
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/infinity.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    DevOps
+                  </span>
+                  <span class="tag">
+                    <img
+                      src="./assets/icons/server.svg"
+                      class="skill-icon theme-icon-switch"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    Self-hosting
                   </span>
                 </div>
                 <div class="project-footer">
-                  <span class="project-link muted">
-                    Développement en cours…
-                  </span>
+                  <span class="project-link muted">À suivre...</span>
                 </div>
               </div>
-              <div class="project-glow" aria-hidden="true"></div>
             </article>
-
-            <article
-              class="project-card reveal reveal-delay-2 card-muted"
-              aria-label="Projets à venir"
-            >
-              <div class="project-card-inner">
-                <div class="project-header">
-                  <div class="project-meta">
-                    <span class="project-status status-soon"
-                      >Bientôt disponible</span
-                    >
-                    <span class="project-year">2026</span>
-                  </div>
-                  <div class="project-icon" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      width="28"
-                      height="28"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <line x1="12" y1="8" x2="12" y2="12" />
-                      <line x1="12" y1="16" x2="12.01" y2="16" />
-                    </svg>
-                  </div>
-                </div>
-                <h3 class="project-title">Projets à venir</h3>
-                <p class="project-desc">
-                  De nouveaux projets sont en cours de réflexion afin
-                  d'approfondir mes compétences en développement full stack,
-                  open source et sécurité applicative. À suivre.
-                </p>
-                <div class="project-tags">
-                  <span class="tag">
-                    <img
-                      src="./assets/icons/node-js.svg"
-                      alt=""
-                      aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
-                    />Node.js</span
-                  >
-                  <span class="tag">
-                    <img
-                      src="./assets/icons/docker.svg"
-                      alt=""
-                      aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
-                    />Docker</span
-                  >
-                  <span class="tag">
-                    <img
-                      src="./assets/icons/puzzle.svg"
-                      alt=""
-                      aria-hidden="true"
-                      class="skill-icon theme-icon-switch"
-                    />En réflexion</span
-                  >
-                </div>
-                <div class="project-footer">
-                  <span class="project-link muted">En préparation…</span>
-                </div>
+                <button type="button" class="coverflow-preview" hidden aria-label="Afficher Projets à venir"></button>
               </div>
-              <div class="project-glow" aria-hidden="true"></div>
-            </article>
+              </div>
+            </div>
+            <div class="coverflow-pagination" data-coverflow-controls hidden role="group" aria-label="Choisir un projet">
+              <button type="button" class="coverflow-dot" data-coverflow-select="factura" aria-label="FACTURA"></button>
+              <button type="button" class="coverflow-dot" data-coverflow-select="gullu" aria-label="Gullu"></button>
+              <button type="button" class="coverflow-dot" data-coverflow-select="portfolio" aria-label="Portfolio personnel"></button>
+              <button type="button" class="coverflow-dot" data-coverflow-select="upcoming" aria-label="Projets à venir"></button>
+            </div>
           </div>
         </div>
+
+        <dialog
+          class="project-viewer"
+          id="project-viewer"
+          aria-labelledby="project-viewer-title"
+        >
+          <div class="project-viewer-header">
+            <h3 class="project-title" id="project-viewer-title">
+              Aperçu du projet
+            </h3>
+            <button
+              type="button"
+              class="project-control"
+              data-project-close
+              aria-label="Fermer la visionneuse"
+              autofocus
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-x"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="project-viewer-media">
+            <button
+              type="button"
+              class="project-control"
+              hidden
+              data-project-step="-1"
+              aria-label="Image précédente dans la visionneuse"
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-left"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <img alt="" decoding="async" />
+            <button
+              type="button"
+              class="project-control"
+              hidden
+              data-project-step="1"
+              aria-label="Image suivante dans la visionneuse"
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-right"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+          <p
+            class="project-gallery-status project-viewer-status"
+            hidden
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <span class="project-caption" data-project-caption></span>
+            <span data-project-count></span>
+          </p>
+        </dialog>
       </section>
       <!-- SKILLS -->
       <section
@@ -537,180 +1067,21 @@
                   />
                   TypeScript
                 </span>
-              </div>
-            </div>
 
-            <div
-              class="skills-card reveal reveal-delay-1"
-              role="group"
-              aria-labelledby="frameworks-title"
-            >
-              <div class="skills-card-header">
-                <span class="skills-category-dot dot-yellow"></span>
-                <h3 id="frameworks-title" class="skills-category">
-                  Frameworks
-                </h3>
-              </div>
-
-              <div class="skills-tags">
                 <span class="tag">
                   <img
-                    src="./assets/icons/angular.svg"
+                    src="./assets/icons/sass.svg"
                     class="skill-icon theme-icon-switch"
                     width="24"
                     height="24"
                     alt=""
                     aria-hidden="true"
                   />
-                  Angular
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/bootstrap.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Bootstrap
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/symfony.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Symfony
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/express-js.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Express.js
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/django.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Django
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/flask.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Flask
+                  Sass (SCSS)
                 </span>
               </div>
             </div>
-            <div
-              class="skills-card reveal reveal-delay-4"
-              role="group"
-              aria-labelledby="tools-title"
-            >
-              <div class="skills-card-header">
-                <span class="skills-category-dot dot-purple"></span>
 
-                <h3 id="tools-title" class="skills-category">Outils</h3>
-              </div>
-
-              <div class="skills-tags">
-                <span class="tag">
-                  <img
-                    src="./assets/icons/git.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Git
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/github.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  GitHub
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/vscode.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  VS Code
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/postman.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Postman
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/webpack.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Webpack
-                </span>
-
-                <span class="tag">
-                  <img
-                    src="./assets/icons/figma.svg"
-                    class="skill-icon theme-icon-switch"
-                    width="24"
-                    height="24"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  Figma
-                </span>
-              </div>
-            </div>
             <div
               class="skills-card reveal reveal-delay-2"
               role="group"
@@ -761,87 +1132,129 @@
             </div>
 
             <div
-              class="skills-card reveal reveal-delay-5"
+              class="skills-card reveal reveal-delay-1"
               role="group"
-              aria-labelledby="devops-title"
+              aria-labelledby="frameworks-title"
             >
               <div class="skills-card-header">
-                <span class="skills-category-dot dot-white"></span>
-                <h3 id="devops-title" class="skills-category">DevOps</h3>
+                <span class="skills-category-dot dot-yellow"></span>
+                <h3 id="frameworks-title" class="skills-category">
+                  Frameworks
+                </h3>
               </div>
 
               <div class="skills-tags">
                 <span class="tag">
                   <img
-                    src="./assets/icons/docker.svg"
+                    src="./assets/icons/angular.svg"
                     class="skill-icon theme-icon-switch"
                     width="24"
                     height="24"
                     alt=""
                     aria-hidden="true"
                   />
-                  Docker
+                  Angular
                 </span>
 
                 <span class="tag">
                   <img
-                    src="./assets/icons/linux.svg"
+                    src="./assets/icons/symfony.svg"
                     class="skill-icon theme-icon-switch"
                     width="24"
                     height="24"
                     alt=""
                     aria-hidden="true"
                   />
-                  Linux
+                  Symfony
                 </span>
+
                 <span class="tag">
                   <img
-                    src="./assets/icons/composer.svg"
+                    src="./assets/icons/django.svg"
                     class="skill-icon theme-icon-switch"
                     width="24"
                     height="24"
                     alt=""
                     aria-hidden="true"
                   />
-                  Composer
+                  Django
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/express-js.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Express.js
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/flask.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Flask
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/bootstrap.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Bootstrap
                 </span>
               </div>
             </div>
+
             <div
-              class="skills-card reveal reveal-delay-6"
+              class="skills-card reveal"
               role="group"
-              aria-labelledby="security-title"
+              aria-labelledby="mobile-title"
             >
               <div class="skills-card-header">
-                <span class="skills-category-dot dot-red"></span>
-                <h3 id="security-title" class="skills-category">Sécurité</h3>
+                <span class="skills-category-dot dot-amber"></span>
+                <h3 id="mobile-title" class="skills-category">Mobile</h3>
               </div>
 
               <div class="skills-tags">
                 <span class="tag">
                   <img
-                    src="./assets/icons/owasp.svg"
+                    src="./assets/icons/flutter.svg"
                     class="skill-icon theme-icon-switch"
                     width="24"
                     height="24"
                     alt=""
                     aria-hidden="true"
                   />
-                  OWASP
+                  Flutter
                 </span>
+
                 <span class="tag">
                   <img
-                    src="./assets/icons/kali-linux.svg"
+                    src="./assets/icons/dart.svg"
                     class="skill-icon theme-icon-switch"
                     width="24"
                     height="24"
                     alt=""
                     aria-hidden="true"
                   />
-                  Kali Linux
+                  Dart
                 </span>
               </div>
             </div>
+
             <div
               class="skills-card reveal reveal-delay-3"
               role="group"
@@ -849,7 +1262,9 @@
             >
               <div class="skills-card-header">
                 <span class="skills-category-dot dot-orange"></span>
-                <h3 id="db-title" class="skills-category">Base de données</h3>
+                <h3 id="db-title" class="skills-category">
+                  Bases de données &amp; ORM
+                </h3>
               </div>
 
               <div class="skills-tags">
@@ -876,10 +1291,35 @@
                   />
                   MongoDB
                 </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/doctrine.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Doctrine ORM
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/django.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Django ORM
+                </span>
               </div>
             </div>
+
             <div
-              class="skills-card reveal reveal-delay-7"
+              class="skills-card reveal"
               role="group"
               aria-labelledby="architecture-title"
             >
@@ -914,10 +1354,348 @@
                   />
                   JWT
                 </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/braces.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  JSON
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/https.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  HTTP/HTTPS
+                </span>
               </div>
             </div>
+
             <div
-              class="skills-card reveal reveal-delay-8"
+              class="skills-card reveal"
+              role="group"
+              aria-labelledby="devops-title"
+            >
+              <div class="skills-card-header">
+                <span class="skills-category-dot dot-white"></span>
+                <h3 id="devops-title" class="skills-category">
+                  DevOps &amp; Déploiement
+                </h3>
+              </div>
+
+              <div class="skills-tags">
+                <span class="tag">
+                  <img
+                    src="./assets/icons/docker.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Docker
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/linux.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Linux
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/nginx.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Nginx
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/docker.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Docker Compose
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/wsl.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  WSL2
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/vercel.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Vercel
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="skills-card reveal reveal-delay-1"
+              role="group"
+              aria-labelledby="tests-title"
+            >
+              <div class="skills-card-header">
+                <span class="skills-category-dot dot-accent"></span>
+                <h3 id="tests-title" class="skills-category">
+                  Tests &amp; Qualité
+                </h3>
+              </div>
+
+              <div class="skills-tags">
+                <span class="tag">
+                  <img
+                    src="./assets/icons/postman.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Postman
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/phpunit.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  PHPUnit
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/vitest.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Vitest
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="skills-card reveal reveal-delay-2"
+              role="group"
+              aria-labelledby="build-title"
+            >
+              <div class="skills-card-header">
+                <span class="skills-category-dot dot-blue"></span>
+                <h3 id="build-title" class="skills-category">
+                  Build &amp; Dépendances
+                </h3>
+              </div>
+
+              <div class="skills-tags">
+                <span class="tag">
+                  <img
+                    src="./assets/icons/composer.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Composer
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/webpack.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Webpack
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/npm.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  npm
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/vite.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Vite
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="skills-card reveal"
+              role="group"
+              aria-labelledby="tools-title"
+            >
+              <div class="skills-card-header">
+                <span class="skills-category-dot dot-purple"></span>
+                <h3 id="tools-title" class="skills-category">
+                  Outils &amp; Versioning
+                </h3>
+              </div>
+
+              <div class="skills-tags">
+                <span class="tag">
+                  <img
+                    src="./assets/icons/git.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Git
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/github.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  GitHub
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/gitlab.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  GitLab
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/vscode.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  VS Code
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/figma.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Figma
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="skills-card reveal"
+              role="group"
+              aria-labelledby="security-title"
+            >
+              <div class="skills-card-header">
+                <span class="skills-category-dot dot-red"></span>
+                <h3 id="security-title" class="skills-category">Sécurité</h3>
+              </div>
+
+              <div class="skills-tags">
+                <span class="tag">
+                  <img
+                    src="./assets/icons/owasp.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  OWASP
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/kali-linux.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Kali Linux
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="skills-card reveal"
               role="group"
               aria-labelledby="cms-title"
             >
@@ -940,6 +1718,7 @@
                   />
                   WordPress
                 </span>
+
                 <span class="tag">
                   <img
                     src="./assets/icons/seo.svg"
@@ -950,6 +1729,18 @@
                     aria-hidden="true"
                   />
                   SEO
+                </span>
+
+                <span class="tag">
+                  <img
+                    src="./assets/icons/google-search-console.svg"
+                    class="skill-icon theme-icon-switch"
+                    width="24"
+                    height="24"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Google Search Console
                 </span>
               </div>
             </div>
@@ -965,35 +1756,53 @@
               <span class="section-eyebrow">À propos</span>
               <h2 class="section-title" id="about-heading">Mon parcours</h2>
               <p class="about-text">
-                Actuellement en préparation du
-                <strong
-                  >Titre Professionnel Développeur Web et Web Mobile</strong
-                >, je développe des applications web modernes et approfondis mes
-                compétences en développement full stack.
+                Formé au <strong>développement web et web mobile</strong>, je conçois
+                et développe des applications web et mobiles modernes. Dans mes projets,
+                je porte une attention particulière à la qualité du code, à la sécurité,
+                aux performances et à la maintenabilité.
               </p>
               <p class="about-text">
-                Curieux et en veille constante, je m'intéresse aux technologies
-                open source, à la sécurité des applications web, à la
-                confidentialité numérique ainsi qu'à l'optimisation de la
-                visibilité en ligne à travers le référencement web.
+                Curieux et en veille technologique constante, je m'intéresse aux
+                technologies open source, à la cybersécurité, à la
+                confidentialité numérique, à l'automatisation et au
+                référencement naturel.
               </p>
 
               <a
-                href="./assets/cv/cv-said-amor.pdf"
+                href="./assets/cv/Said_Amor_CV_Developpeur_Full_Stack.pdf"
                 class="btn btn-outline btn-cv"
                 download
               >
-                Télécharger mon CV <span class="btn-icon">&#8595;</span>
+                Télécharger mon CV
+                <span class="btn-icon">
+                  <svg
+                    class="lucide lucide-download"
+                    width="0.8574em"
+                    height="1.601em"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M12 15V3" />
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="m7 10 5 5 5-5" />
+                  </svg>
+                </span>
               </a>
             </div>
             <div class="about-right reveal reveal-delay-1" aria-hidden="true">
               <div class="about-stats">
                 <div class="stat-card">
-                  <span class="stat-number">1+</span>
+                  <span class="stat-number">2+</span>
                   <span class="stat-label">Années de formation</span>
                 </div>
                 <div class="stat-card">
-                  <span class="stat-number">10+</span>
+                  <span class="stat-number">13+</span>
                   <span class="stat-label">Technologies utilisées</span>
                 </div>
                 <div class="stat-card">
@@ -1019,23 +1828,22 @@
           <div class="section-header reveal">
             <span class="section-eyebrow">Contact</span>
             <h2 class="section-title" id="contact-heading">
-              À la recherche d'un stage
+              Travaillons ensemble
             </h2>
             <p class="section-sub">
-              Disponible pour un stage en développement web et de nouvelles
-              opportunités.
+              Disponible pour de nouvelles opportunités professionnelles 
+              dans le développement web et mobile.
             </p>
           </div>
 
-          <div class="contact-inner">
-            <div class="contact-card reveal">
-              <div class="contact-links">
-                <a
-                  href="mailto:contact@saidamor.dev"
-                  class="contact-item"
-                  aria-label="Envoyer un email"
-                >
-                  <div class="contact-item-icon" aria-hidden="true">
+          <div class="contact-links reveal">
+            <a
+              class="contact-item"
+              href="mailto:contact@saidamor.dev"
+            >
+              <span class="contact-card">
+                <span class="contact-item-head">
+                  <span class="contact-item-icon" aria-hidden="true">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -1049,24 +1857,34 @@
                       />
                       <polyline points="22,6 12,12 2,6" />
                     </svg>
-                  </div>
-                  <div class="contact-item-text">
-                    <span class="contact-item-label">Email</span>
-                    <span class="contact-item-value">contact@saidamor.dev</span>
-                  </div>
-                  <span class="contact-item-arrow" aria-hidden="true"
-                    >&#8594;</span
+                  </span>
+                  <svg
+                    class="contact-item-arrow"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                </a>
+                    <use href="./assets/icons/arrow-right.svg"></use>
+                  </svg>
+                </span>
+                <span class="contact-item-text">
+                  <span class="contact-item-label">Email</span>
+                  <span class="contact-item-value">contact@saidamor.dev</span>
+                </span>
+              </span>
+            </a>
 
-                <a
-                  href="https://github.com/Deuys"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-item"
-                  aria-label="Voir le profil GitHub"
-                >
-                  <div class="contact-item-icon" aria-hidden="true">
+            <a
+              class="contact-item"
+              href="https://github.com/Deuys"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-card">
+                <span class="contact-item-head">
+                  <span class="contact-item-icon" aria-hidden="true">
                     <svg
                       viewBox="0 0 24 24"
                       fill="currentColor"
@@ -1077,24 +1895,34 @@
                         d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
                       />
                     </svg>
-                  </div>
-                  <div class="contact-item-text">
-                    <span class="contact-item-label">GitHub</span>
-                    <span class="contact-item-value">@Deuys</span>
-                  </div>
-                  <span class="contact-item-arrow" aria-hidden="true"
-                    >&#8594;</span
+                  </span>
+                  <svg
+                    class="contact-item-arrow"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                </a>
+                    <use href="./assets/icons/external-link.svg"></use>
+                  </svg>
+                </span>
+                <span class="contact-item-text">
+                  <span class="contact-item-label">GitHub</span>
+                  <span class="contact-item-value">@Deuys</span>
+                </span>
+              </span>
+            </a>
 
-                <a
-                  href="https://www.linkedin.com/in/saidamor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-item"
-                  aria-label="Voir le profil LinkedIn"
-                >
-                  <div class="contact-item-icon" aria-hidden="true">
+            <a
+              class="contact-item"
+              href="https://www.linkedin.com/in/saidamor"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-card">
+                <span class="contact-item-head">
+                  <span class="contact-item-icon" aria-hidden="true">
                     <svg
                       viewBox="0 0 24 24"
                       fill="currentColor"
@@ -1105,17 +1933,24 @@
                         d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
                       />
                     </svg>
-                  </div>
-                  <div class="contact-item-text">
-                    <span class="contact-item-label">LinkedIn</span>
-                    <span class="contact-item-value">Said Amor</span>
-                  </div>
-                  <span class="contact-item-arrow" aria-hidden="true"
-                    >&#8594;</span
+                  </span>
+                  <svg
+                    class="contact-item-arrow"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                </a>
-              </div>
-            </div>
+                    <use href="./assets/icons/external-link.svg"></use>
+                  </svg>
+                </span>
+                <span class="contact-item-text">
+                  <span class="contact-item-label">LinkedIn</span>
+                  <span class="contact-item-value">Said Amor</span>
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </section>

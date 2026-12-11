@@ -13,7 +13,6 @@
 
 /* ------------------------------------------------- Theme ------------------------------------------------------------ */
 const ThemeManager = (() => {
-  const KEY = "sa-theme";
   const root = document.documentElement;
   const btn = document.getElementById("themeToggle");
   const icon = document.getElementById("themeIcon");
@@ -65,24 +64,14 @@ const ThemeManager = (() => {
       }
     });
   }
-  function get() {
-    return (
-      localStorage.getItem(KEY) ||
-      (window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark")
-    );
-  }
-
   function apply(theme) {
-    root.setAttribute("data-theme", theme);
+    PortfolioTheme.apply(theme, true);
     icon.innerHTML = ICONS[theme];
     updateIcons(theme);
     btn.setAttribute(
       "aria-label",
       `Basculer vers le mode ${theme === "dark" ? "clair" : "sombre"}`,
     );
-    localStorage.setItem(KEY, theme);
   }
 
   function toggle() {
@@ -90,8 +79,9 @@ const ThemeManager = (() => {
   }
 
   function init() {
-    apply(get());
+    apply(PortfolioTheme.resolve());
     btn.addEventListener("click", toggle);
+    btn.hidden = false;
   }
 
   return { init };
@@ -158,6 +148,8 @@ const NavManager = (() => {
 }
   function init() {
     hamburger.addEventListener("click", toggleMenu);
+    hamburger.hidden = false;
+    navbar.setAttribute("data-menu-ready", "");
 
     navLinks.forEach((link) => {
       link.addEventListener("click", () => {
@@ -186,25 +178,24 @@ const NavManager = (() => {
 
 /* ------------------------------------ Animations d'apparition au défilement -------------------------------------------*/
 const RevealManager = (() => {
-  const elements = document.querySelectorAll(".reveal");
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.1,
-      rootMargin: "0px 0px -40px 0px",
-    },
-  );
-
   function init() {
-    elements.forEach((el) => observer.observe(el));
+    if (!("IntersectionObserver" in window)) return;
+
+    const elements = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    document.documentElement.setAttribute("data-reveal-ready", "");
   }
 
   return { init };
@@ -217,43 +208,43 @@ const Terminal = (() => {
   // Script du terminal — simulation réaliste d'un dev session
   const SCRIPT = [
     { type: "prompt", delay: 400, text: "$ whoami" },
-    { type: "output", delay: 200, text: "said.amor — Full Stack Developer" },
+    { type: "output", delay: 200, text: "said.amor — Développeur Web & Mobile Full Stack" },
     { type: "empty", delay: 100 },
     { type: "prompt", delay: 800, text: "$ ls skills/" },
     {
       type: "output",
       delay: 150,
-      text: "angular/  symfony/  nodejs/  docker/",
+      text: "angular/   typescript/  symfony/\nphp/       nodejs/      python/",
     },
-    { type: "output", delay: 50, text: "mysql/    mongodb/  git/     linux/" },
+    { type: "output", delay: 50, text: "flutter/   dart/        django/\nmysql/     mongodb/     doctrine/\ndocker/    git/         linux/" },
     { type: "empty", delay: 100 },
     { type: "prompt", delay: 900, text: "$ cat status.json" },
     { type: "info", delay: 100, text: "{" },
     { type: "info", delay: 60, text: '  "status": "available",' },
-    { type: "info", delay: 60, text: '  "project": "Factura SaaS",' },
-    { type: "info", delay: 60, text: '  "certification": "in progress",' },
+    { type: "info", delay: 60, text: '  "formation": "Développement Web et Web Mobile",' },
+    { type: "info", delay: 60, text: '  "domaine": "Web & Mobile",' },
     {
       type: "info",
       delay: 60,
-      text: '  "passion": ["dev", "security", "oss"]',
+      text: '  "interests": [\n    "dev", "security", "oss",\n    "automation"\n  ]',
     },
     { type: "info", delay: 60, text: "}" },
     { type: "empty", delay: 100 },
-    { type: "prompt", delay: 700, text: "$ git log --oneline -3" },
+    { type: "prompt", delay: 700, text: "$ ls projects/" },
     {
       type: "output",
       delay: 80,
-      text: "a3f92c1 feat: JWT auth + refresh tokens",
+      text: "factura/   gullu/   portfolio/",
     },
-    { type: "output", delay: 80, text: "7b2e4d0 feat: invoice PATCH endpoint" },
+    { type: "output", delay: 80, text: "" },
     {
       type: "output",
       delay: 80,
-      text: "c91f033 fix: CORS policy + security hdrs",
+      text: "",
     },
     { type: "empty", delay: 100 },
-    { type: "prompt", delay: 600, text: '$ echo "Open to opportunities"' },
-    { type: "success", delay: 100, text: "✓ Open to opportunities" },
+    { type: "prompt", delay: 600, text: '$ echo "Ready for new challenges"' },
+    { type: "success", delay: 100, text: "✓ Ready for new challenges" },
     { type: "empty", delay: 200 },
     { type: "cursor", delay: 300 },
   ];
@@ -271,32 +262,75 @@ const Terminal = (() => {
     return line;
   }
 
-  async function run() {
-    if (!container) return;
+  const toggle = document.getElementById("terminalToggle");
+  const terminal = container.closest(".terminal");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let timer = null;
+  let deadline = 0;
+  let index = 0;
+  let remaining = 2600 + SCRIPT[0].delay * SPEED;
+  let pausedByUser = false;
 
-    let totalDelay = 0;
+  function stopTimer() {
+    if (timer === null) return;
+    clearTimeout(timer);
+    timer = null;
+    remaining = Math.max(0, deadline - performance.now());
+  }
 
-    SCRIPT.forEach((item) => {
-      totalDelay += item.delay * SPEED;
-      setTimeout(() => {
-        const line = createLine(item.type, item.text);
-        container.appendChild(line);
-        // Auto-scroll
-        container.scrollTop = container.scrollHeight;
-      }, totalDelay);
-    });
+  function schedule() {
+    const paused = pausedByUser || document.hidden || reduced.matches;
+    terminal.toggleAttribute("data-paused", paused);
 
-    // Redémarrage du terminal après animation terminée
-    const totalDuration = totalDelay + 10500;
-    setTimeout(() => {
-      container.innerHTML = "";
-      run();
-    }, totalDuration);
+    if (paused) {
+      stopTimer();
+    } else if (timer === null) {
+      deadline = performance.now() + remaining;
+      timer = setTimeout(advance, remaining);
+    }
+  }
+
+  function advance() {
+    timer = null;
+    if (index === SCRIPT.length) {
+      container.replaceChildren();
+      index = 0;
+      remaining = SCRIPT[0].delay * SPEED;
+    } else {
+      const { type, text } = SCRIPT[index++];
+      container.appendChild(createLine(type, text));
+      container.scrollTop = container.scrollHeight;
+      remaining = index === SCRIPT.length ? 10500 : SCRIPT[index].delay * SPEED;
+    }
+    schedule();
+  }
+
+  function applyMotionPreference() {
+    stopTimer();
+    toggle.hidden = reduced.matches;
+    if (reduced.matches) {
+      container.replaceChildren(
+        ...SCRIPT.filter(({ type }) => type !== "cursor").map(({ type, text }) =>
+          createLine(type, text),
+        ),
+      );
+    } else {
+      container.replaceChildren();
+      index = 0;
+      remaining = 2600 + SCRIPT[0].delay * SPEED;
+    }
+    schedule();
   }
 
   function init() {
-    // Attend que le Hero soit visible avant de démarrer
-    setTimeout(run, 2600);
+    toggle.addEventListener("click", () => {
+      pausedByUser = !pausedByUser;
+      toggle.setAttribute("aria-pressed", String(pausedByUser));
+      schedule();
+    });
+    document.addEventListener("visibilitychange", schedule);
+    reduced.addEventListener("change", applyMotionPreference);
+    applyMotionPreference();
   }
 
   return { init };
@@ -305,7 +339,7 @@ const Terminal = (() => {
 /* ------------------------------------- Défilement fluide entre les sections ------------------------------------- */
 const SmoothScroll = (() => {
   function init() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
         const target = document.querySelector(anchor.getAttribute("href"));
         if (!target) return;
@@ -325,28 +359,6 @@ const SmoothScroll = (() => {
   return { init };
 })();
 
-/* ---------------------------------------- Gestion du téléchargement du CV ----------------------------------------- */
-const CVHandler = (() => {
-  function init() {
-    document.querySelectorAll("[download]").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        // Aucun CV disponible pour le moment : affichage d'un message temporaire
-        if (!link.href || link.href === "#") {
-          e.preventDefault();
-          const original = link.textContent;
-          link.textContent = " CV bientôt disponible";
-          link.style.opacity = "0.6";
-          setTimeout(() => {
-            link.innerHTML = original;
-            link.style.opacity = "";
-          }, 2000);
-        }
-      });
-    });
-  }
-  return { init };
-})();
-
 /* ------------------------- Initialisation de l'application - Point d'entrée du portfolio ---------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
   ThemeManager.init();
@@ -354,5 +366,321 @@ document.addEventListener("DOMContentLoaded", () => {
   RevealManager.init();
   Terminal.init();
   SmoothScroll.init();
-  CVHandler.init();
+  initProjects();
+  initProjectCoverflow();
 });
+
+/* Galerie FACTURA et visionneuse des projets */
+function initProjects() {
+  const section = document.getElementById("projects");
+  const galleryButton = section?.querySelector('[data-project-open="factura"]');
+  if (!galleryButton) return;
+
+  const screenshots = [
+    ["01-connexion.webp", "Connexion", "Écran de connexion à FACTURA"],
+    ["02-dashboard.webp", "Tableau de bord", "Tableau de bord de FACTURA"],
+    ["3-clients-desktop.webp", "Clients", "Liste des clients de FACTURA sur ordinateur"],
+    ["04-fiche-client.webp", "Fiche client", "Fiche client dans FACTURA"],
+    ["4.2-fiche-client-desktop.webp", "Détail de la fiche client", "Détail de la fiche client dans FACTURA sur ordinateur"],
+    ["5-devis-desktop.webp", "Devis", "Gestion des devis dans FACTURA sur ordinateur"],
+    ["6-produits-services-desktop.webp", "Produits et services", "Catalogue des produits et services dans FACTURA"],
+    ["7-parametres-desktop.webp", "Paramètres", "Écran des paramètres de FACTURA"],
+    ["8-facture-pdf.webp", "Facture PDF", "Aperçu du document de facture PDF généré par FACTURA"],
+    ["9-clients-mobile.webp", "Clients sur mobile", "Liste des clients de FACTURA sur mobile"],
+    ["10-devis-mobile.webp", "Devis sur mobile", "Gestion des devis dans FACTURA sur mobile"],
+    ["11-notifications-mobile.webp", "Notifications sur mobile", "Notifications de FACTURA sur mobile"],
+  ];
+  const preview = galleryButton.querySelector("[data-project-preview]");
+  const themedImages = section.querySelectorAll("img[data-project-dark]");
+  const portfolioButton = section.querySelector('[data-project-open="portfolio"]');
+  const portfolioImage = portfolioButton.querySelector("img");
+  const viewer = section.querySelector("#project-viewer");
+  const viewerMedia = viewer.querySelector(".project-viewer-media");
+  const viewerImage = viewerMedia.querySelector("img");
+  const viewerTitle = viewer.querySelector("#project-viewer-title");
+  const viewerSteps = viewerMedia.querySelectorAll("[data-project-step]");
+  const viewerNext = viewerMedia.querySelector('[data-project-step="1"]');
+  const closeButton = viewer.querySelector("[data-project-close]");
+  const viewerStatus = viewer.querySelector(".project-viewer-status");
+  const viewerCaption = viewerStatus.querySelector("[data-project-caption]");
+  const viewerCount = viewerStatus.querySelector("[data-project-count]");
+
+  let index = 0;
+  let active = null;
+
+  function setImage(image, src, alt) {
+    if (image.getAttribute("src") !== src) image.setAttribute("src", src);
+    if (image.alt !== alt) image.alt = alt;
+  }
+
+  function renderViewer() {
+    const isGallery = active.kind === "factura";
+    const source = isGallery ? preview : portfolioImage;
+
+    setImage(viewerImage, source.getAttribute("src"), source.alt);
+    viewerTitle.textContent = isGallery ? "FACTURA" : "Portfolio personnel";
+    for (const step of viewerSteps) step.hidden = !isGallery;
+    viewerStatus.hidden = !isGallery;
+    if (isGallery) {
+      viewerCaption.textContent = screenshots[index][1];
+      viewerCount.textContent = (index + 1) + " / " + screenshots.length;
+    }
+  }
+
+  function renderGallery() {
+    const [file, , alt] = screenshots[index];
+    setImage(preview, "./assets/img/factura/" + file, alt);
+    if (viewer.open && active?.kind === "factura") renderViewer();
+  }
+
+  function move(direction) {
+    index = (index + direction + screenshots.length) % screenshots.length;
+    renderGallery();
+  }
+
+  function applyProjectTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    for (const image of themedImages) {
+      const { projectDark, projectLight, projectDarkAlt, projectLightAlt } = image.dataset;
+      const src = dark ? projectDark : projectLight;
+      const alt = (dark ? projectDarkAlt : projectLightAlt) || image.alt;
+      setImage(image, src, alt);
+    }
+    if (viewer.open && active?.kind === "portfolio") renderViewer();
+  }
+
+  function openViewer(button) {
+    if (viewer.open) return;
+
+    active = { kind: button.dataset.projectOpen, button, left: window.scrollX, top: window.scrollY };
+    renderViewer();
+    viewer.showModal();
+    closeButton.focus({ preventScroll: true });
+  }
+
+  function closeViewer() {
+    if (!active) return;
+    if (viewer.open) viewer.close();
+
+    const { button, left, top } = active;
+    active = null;
+    button.focus({ preventScroll: true });
+    window.scrollTo({ left, top, behavior: "instant" });
+  }
+
+  function handleArrows(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey ||
+        (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  }
+
+  function bindSwipe(surface, step) {
+    let start = null;
+    let suppressClickUntil = 0;
+
+    surface.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch" && event.isPrimary && !event.target.closest("button")) {
+        start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      }
+    });
+    surface.addEventListener("pointerup", (event) => {
+      if (!start || event.pointerId !== start.id) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        suppressClickUntil = Date.now() + 400;
+        step(dx < 0 ? 1 : -1);
+      }
+    });
+    surface.addEventListener("pointercancel", (event) => {
+      if (start?.id === event.pointerId) start = null;
+    });
+    surface.addEventListener("click", (event) => {
+      if (event.detail > 0 && Date.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, { capture: true });
+  }
+
+  section.addEventListener("click", (event) => {
+    const control = event.target.closest("button");
+    if (control?.hasAttribute("data-project-open")) {
+      openViewer(control);
+    } else if (control === closeButton) {
+      closeViewer();
+    } else if (viewer.open && active?.kind === "factura" &&
+               control?.hasAttribute("data-project-step") && viewerMedia.contains(control)) {
+      move(Number(control.dataset.projectStep));
+    }
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      const lastButton = viewerNext.hidden ? closeButton : viewerNext;
+      const currentButton = document.activeElement;
+      if (event.shiftKey && currentButton === closeButton) {
+        event.preventDefault();
+        lastButton.focus();
+      } else if (!event.shiftKey && currentButton === lastButton) {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    }
+    if (active?.kind === "factura") handleArrows(event);
+  });
+  viewer.addEventListener("click", (event) => {
+    if (!event.target.closest("button, img")) closeViewer();
+  });
+  viewer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeViewer();
+  });
+  viewer.addEventListener("close", closeViewer);
+
+  bindSwipe(viewerMedia, (direction) => {
+    if (active?.kind === "factura") move(direction);
+  });
+  new MutationObserver(applyProjectTheme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  applyProjectTheme();
+  renderGallery();
+  galleryButton.disabled = false;
+  portfolioButton.disabled = false;
+  section.setAttribute("data-project-gallery-ready", "");
+}
+
+/* Navigation entre projets, indépendante de la galerie FACTURA. */
+function initProjectCoverflow() {
+  const section = document.getElementById("projects");
+  const coverflow = section?.querySelector("[data-coverflow]");
+  if (!coverflow || section.hasAttribute("data-coverflow-initialized") ||
+      !("inert" in HTMLElement.prototype) || !CSS.supports("container-type", "inline-size")) return;
+
+  const stage = coverflow.querySelector("[data-coverflow-stage]");
+  const indicators = [...coverflow.querySelectorAll("[data-coverflow-select]")];
+  const slots = [...stage.querySelectorAll(":scope > [data-coverflow-project]")];
+  const articles = slots.map((slot) => slot.querySelector("article"));
+  const previews = slots.map((slot) => slot.querySelector(".coverflow-preview"));
+  const status = coverflow.querySelector("[data-coverflow-status]");
+  const viewer = section.querySelector("#project-viewer");
+  if (slots.length !== 4 || indicators.length !== slots.length || !viewer) return;
+
+  let activeIndex = 0;
+  let gesture = null;
+  let suppressClickUntil = 0;
+  let transitionFrame = 0;
+  const wrapIndex = (index) => (index + slots.length) % slots.length;
+  const positions = ["active", "next", "off", "previous"];
+  const canPointToPreview = () => coverflow.clientWidth > 800;
+
+  function render(nextIndex, announce) {
+    const focused = document.activeElement;
+    if (announce && slots.some((slot) => slot.contains(focused))) {
+      indicators[nextIndex].focus({ preventScroll: true });
+    }
+
+    activeIndex = nextIndex;
+    slots.forEach((slot, index) => {
+      const position = positions[wrapIndex(index - activeIndex)];
+      const entering = slot.dataset.position === "off" && position !== "off";
+      slot.toggleAttribute("data-entering", entering);
+      slot.dataset.position = position;
+      articles[index].inert = position !== "active";
+      previews[index].hidden = position !== "previous" && position !== "next";
+      if (position === "active") indicators[index].setAttribute("aria-current", "true");
+      else indicators[index].removeAttribute("aria-current");
+    });
+
+    cancelAnimationFrame(transitionFrame);
+    transitionFrame = requestAnimationFrame(() => {
+      transitionFrame = requestAnimationFrame(() => {
+        for (const slot of slots) slot.removeAttribute("data-entering");
+      });
+    });
+
+    if (announce) {
+      status.textContent = indicators[activeIndex].getAttribute("aria-label") + ", projet " +
+        (activeIndex + 1) + " sur " + slots.length;
+    }
+  }
+
+  function select(index) {
+    if (index >= 0 && index !== activeIndex && !viewer.open) render(index, true);
+  }
+
+  function move(direction) {
+    select(wrapIndex(activeIndex + direction));
+  }
+
+  coverflow.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button || viewer.open) return;
+    if (button.hasAttribute("data-coverflow-step")) {
+      move(Number(button.dataset.coverflowStep));
+    } else if (button.hasAttribute("data-coverflow-select")) {
+      select(indicators.indexOf(button));
+    } else if (canPointToPreview() && button.classList.contains("coverflow-preview")) {
+      select(previews.indexOf(button));
+    }
+  });
+
+  coverflow.addEventListener("keydown", (event) => {
+    if (!event.target.closest("[data-coverflow-controls], .coverflow-preview") ||
+        event.altKey || event.ctrlKey || event.metaKey || viewer.open) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+
+  stage.addEventListener("pointerdown", (event) => {
+    const control = event.target.closest("button, a, input, select, textarea");
+    if (viewer.open || event.pointerType !== "touch" || !event.isPrimary ||
+        !event.target.closest('[data-position="active"]') ||
+        (control && !control.hasAttribute("data-project-open"))) return;
+
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+
+  stage.addEventListener("pointerup", (event) => {
+    if (event.pointerId !== gesture?.id) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    gesture = null;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      suppressClickUntil = Date.now() + 400;
+      move(dx < 0 ? 1 : -1);
+    }
+  });
+
+  stage.addEventListener("pointercancel", (event) => {
+    if (event.pointerId === gesture?.id) gesture = null;
+  });
+
+  stage.addEventListener("click", (event) => {
+    if (event.detail > 0 && Date.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, { capture: true });
+
+  const desktop = new ResizeObserver(() => {
+    const focused = document.activeElement;
+    if (!canPointToPreview() && previews.includes(focused)) {
+      indicators[activeIndex].focus({ preventScroll: true });
+    }
+  });
+  desktop.observe(coverflow);
+  render(0, false);
+  coverflow.setAttribute("data-coverflow-ready", "");
+  section.setAttribute("data-coverflow-initialized", "");
+  for (const control of coverflow.querySelectorAll("[data-coverflow-controls]")) control.hidden = false;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => coverflow.setAttribute("data-coverflow-motion", ""));
+  });
+}
