@@ -449,8 +449,20 @@ function initProjects() {
     if (viewer.open && active?.kind === "portfolio") renderViewer();
   }
 
+  function clearViewerSelection() {
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed) return;
+
+    for (let i = selection.rangeCount - 1; i >= 0; i--) {
+      const range = selection.getRangeAt(i);
+      if (range.intersectsNode(viewer)) selection.removeRange(range);
+    }
+  }
+
   function openViewer(button) {
     if (viewer.open) return;
+
+    clearViewerSelection();
 
     active = { kind: button.dataset.projectOpen, button, left: window.scrollX, top: window.scrollY };
     renderViewer();
@@ -460,6 +472,7 @@ function initProjects() {
 
   function closeViewer() {
     if (!active) return;
+    clearViewerSelection();
     if (viewer.open) viewer.close();
 
     const { button, left, top } = active;
@@ -562,21 +575,82 @@ function initProjectCoverflow() {
       !("inert" in HTMLElement.prototype) || !CSS.supports("container-type", "inline-size")) return;
 
   const stage = coverflow.querySelector("[data-coverflow-stage]");
+  const arrows = [...coverflow.querySelectorAll("[data-coverflow-step]")];
+  const rotationButton = coverflow.querySelector("[data-coverflow-rotation]");
   const indicators = [...coverflow.querySelectorAll("[data-coverflow-select]")];
   const slots = [...stage.querySelectorAll(":scope > [data-coverflow-project]")];
   const articles = slots.map((slot) => slot.querySelector("article"));
   const previews = slots.map((slot) => slot.querySelector(".coverflow-preview"));
   const status = coverflow.querySelector("[data-coverflow-status]");
   const viewer = section.querySelector("#project-viewer");
-  if (slots.length !== 4 || indicators.length !== slots.length || !viewer) return;
+  if (slots.length !== 4 || indicators.length !== slots.length || !viewer || !rotationButton) return;
 
+  const phone = matchMedia("(max-width: 600px)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const hoverAvailable = matchMedia("(any-hover: hover)");
+  const visibilityThreshold = 0.2;
   let activeIndex = 0;
   let gesture = null;
-  let suppressClickUntil = 0;
+  let suppressedClick = null;
+  let rotationTimer = 0;
+  let inView = false;
+  let pageActive = true;
+  let hovering = false;
+  let paused = false;
+  let allowReducedMotion = false;
   let transitionFrame = 0;
   const wrapIndex = (index) => (index + slots.length) % slots.length;
   const positions = ["active", "next", "off", "previous"];
   const canPointToPreview = () => coverflow.clientWidth > 800;
+
+  function isRotationPaused() {
+    return paused || (reducedMotion.matches && !allowReducedMotion);
+  }
+
+  function updateRotationButton() {
+    const stopped = isRotationPaused();
+    rotationButton.toggleAttribute("data-paused", stopped);
+    rotationButton.setAttribute("aria-label", stopped
+      ? "Reprendre la rotation du carrousel de projets"
+      : "Mettre en pause le carrousel de projets");
+  }
+
+  function canRotate() {
+    return inView && pageActive && !document.hidden &&
+      !isRotationPaused() && !gesture && !hovering && !viewer.open &&
+      !stage.contains(document.activeElement);
+  }
+
+  function scheduleRotation() {
+    clearTimeout(rotationTimer);
+    rotationTimer = 0;
+    if (canRotate()) {
+      rotationTimer = setTimeout(() => {
+        rotationTimer = 0;
+        if (!canRotate()) return;
+        const { top, bottom, height } = stage.getBoundingClientRect();
+        const visibleHeight = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+        if (visibleHeight >= height * visibilityThreshold) move(1, false);
+      }, 6000);
+    }
+  }
+
+  function pauseForKeyboard() {
+    paused = true;
+    updateRotationButton();
+    scheduleRotation();
+  }
+
+  function updateLayout() {
+    const compact = phone.matches;
+    const focused = document.activeElement;
+    if (compact && arrows.includes(focused)) {
+      indicators[activeIndex].focus({ preventScroll: true });
+    }
+    coverflow.toggleAttribute("data-coverflow-compact", compact);
+    for (const arrow of arrows) arrow.hidden = compact;
+    scheduleRotation();
+  }
 
   function render(nextIndex, announce) {
     const focused = document.activeElement;
@@ -609,12 +683,14 @@ function initProjectCoverflow() {
     }
   }
 
-  function select(index) {
-    if (index >= 0 && index !== activeIndex && !viewer.open) render(index, true);
+  function select(index, announce = true) {
+    if (viewer.open || index < 0) return;
+    if (index !== activeIndex) render(index, announce);
+    scheduleRotation();
   }
 
-  function move(direction) {
-    select(wrapIndex(activeIndex + direction));
+  function move(direction, announce = true) {
+    select(wrapIndex(activeIndex + direction), announce);
   }
 
   coverflow.addEventListener("click", (event) => {
@@ -634,42 +710,121 @@ function initProjectCoverflow() {
         event.altKey || event.ctrlKey || event.metaKey || viewer.open) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
+      pauseForKeyboard();
       move(event.key === "ArrowLeft" ? -1 : 1);
     }
   });
 
-  stage.addEventListener("pointerdown", (event) => {
-    const control = event.target.closest("button, a, input, select, textarea");
-    if (viewer.open || event.pointerType !== "touch" || !event.isPrimary ||
-        !event.target.closest('[data-position="active"]') ||
-        (control && !control.hasAttribute("data-project-open"))) return;
-
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  coverflow.addEventListener("pointerdown", (event) => {
+    suppressedClick = null;
+    if (event.button !== 0 || viewer.open) return;
+    if (!event.isPrimary) {
+      if (gesture) gesture.canSwipe = false;
+      return;
+    }
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      canSwipe: event.pointerType === "touch" && Boolean(event.target.closest('[data-position="active"]')),
+    };
+    scheduleRotation();
   });
 
-  stage.addEventListener("pointerup", (event) => {
+  coverflow.addEventListener("pointerup", (event) => {
     if (event.pointerId !== gesture?.id) return;
     const dx = event.clientX - gesture.x;
     const dy = event.clientY - gesture.y;
+    const swipe = gesture.canSwipe && Math.abs(dx) >= 45 &&
+      Math.abs(dx) > Math.abs(dy) * 1.3;
     gesture = null;
-    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      suppressClickUntil = Date.now() + 400;
+    if (swipe) {
+      suppressedClick = { id: event.pointerId, until: performance.now() + 400 };
       move(dx < 0 ? 1 : -1);
+    } else {
+      scheduleRotation();
     }
   });
 
-  stage.addEventListener("pointercancel", (event) => {
-    if (event.pointerId === gesture?.id) gesture = null;
-  });
+  function cancelGesture(event) {
+    if (event.pointerId !== gesture?.id) return;
+    gesture = null;
+    scheduleRotation();
+  }
 
-  stage.addEventListener("click", (event) => {
-    if (event.detail > 0 && Date.now() < suppressClickUntil) {
+  window.addEventListener("pointerup", cancelGesture);
+  window.addEventListener("pointercancel", cancelGesture);
+  coverflow.addEventListener("lostpointercapture", cancelGesture);
+  coverflow.addEventListener("click", (event) => {
+    if (event.detail === 0 || !suppressedClick) return;
+    const { id, until } = suppressedClick;
+    suppressedClick = null;
+    if (performance.now() < until &&
+        (event.pointerId === undefined || event.pointerId === id)) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
   }, { capture: true });
 
+  rotationButton.addEventListener("click", () => {
+    const resume = isRotationPaused();
+    paused = !resume;
+    allowReducedMotion = resume && reducedMotion.matches;
+    updateRotationButton();
+    scheduleRotation();
+  });
+  coverflow.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) pauseForKeyboard();
+    else scheduleRotation();
+  });
+  coverflow.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
+  coverflow.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch" || !hoverAvailable.matches) return;
+    hovering = true;
+    scheduleRotation();
+  });
+  coverflow.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "touch") return;
+    hovering = false;
+    scheduleRotation();
+  });
+  hoverAvailable.addEventListener("change", () => {
+    if (!hoverAvailable.matches) hovering = false;
+    scheduleRotation();
+  });
+  reducedMotion.addEventListener("change", () => {
+    allowReducedMotion = false;
+    updateRotationButton();
+    scheduleRotation();
+  });
+  phone.addEventListener("change", updateLayout);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) gesture = null;
+    scheduleRotation();
+  });
+  window.addEventListener("pagehide", () => {
+    pageActive = false;
+    gesture = null;
+    hovering = false;
+    scheduleRotation();
+  });
+  window.addEventListener("pageshow", () => {
+    pageActive = true;
+    scheduleRotation();
+  });
+  new MutationObserver(scheduleRotation).observe(viewer, {
+    attributes: true,
+    attributeFilter: ["open"],
+  });
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= visibilityThreshold;
+        scheduleRotation();
+      }, { threshold: visibilityThreshold })
+    : null;
+
   const desktop = new ResizeObserver(() => {
+    if (phone.matches !== coverflow.hasAttribute("data-coverflow-compact")) updateLayout();
     const focused = document.activeElement;
     if (!canPointToPreview() && previews.includes(focused)) {
       indicators[activeIndex].focus({ preventScroll: true });
@@ -680,6 +835,10 @@ function initProjectCoverflow() {
   coverflow.setAttribute("data-coverflow-ready", "");
   section.setAttribute("data-coverflow-initialized", "");
   for (const control of coverflow.querySelectorAll("[data-coverflow-controls]")) control.hidden = false;
+  updateLayout();
+  updateRotationButton();
+  rotationButton.hidden = !observer;
+  observer?.observe(stage);
   requestAnimationFrame(() => {
     requestAnimationFrame(() => coverflow.setAttribute("data-coverflow-motion", ""));
   });

@@ -287,6 +287,20 @@
           </div>
 
           <div class="coverflow" data-coverflow>
+            <button type="button" class="coverflow-rotation" data-coverflow-rotation
+              aria-label="Mettre en pause le carrousel de projets" hidden>
+              <svg class="coverflow-pause-icon" width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <svg class="coverflow-play-icon" width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 5a2 2 0 0 1 3.008-1.727l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+              </svg>
+            </button>
             <p class="project-gallery-status project-gallery-announcer" data-coverflow-status role="status" aria-atomic="true"></p>
             <div class="coverflow-frame">
               <button type="button" class="project-control coverflow-step coverflow-step-prev" data-coverflow-controls data-coverflow-step="-1" hidden aria-label="Projet précédent">
@@ -957,7 +971,7 @@
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
-            <img alt="" decoding="async" />
+            <img alt="" decoding="async" draggable="false" />
             <button
               type="button"
               class="project-control"
